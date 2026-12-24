@@ -335,4 +335,21 @@ the same session, because no later phase will do it. There is no next start line
 
 ### Results
 
-_Not started._
+Built 2026-12-23 on `feat/status-string`. Not yet reviewed on the watch.
+
+- `status.c` holds the status string; the heart and foot are in `icons.c`. New
+  persist keys: 3 (heart rate) and 4 (week start).
+- Layout, in `layout.h`: the string is at y=175; 2 px between an icon and its
+  value and 6 px between items (1 and 3 when the battery would be under 16 px).
+- `WeekStart` also travels with status messages, so it reaches the watch with no
+  city set.
+- The docs are `README.md`, `docs/user-guide.md` and `docs/developer-guide.md`.
+  The developer guide's LLM prompts are untested.
+- Checked in the emulator: battery at 100, 50 and 5%, `188` and `12345`, and the
+  week start changed through the settings page, with and without a city, then
+  restarted. The firmware smooths the heart rate, so it lags a set value by up to
+  about 30 seconds.
+- The emulator is shared by every project on the machine. A `pebble-dark-nws`
+  install took it over mid-test, so testing moved to a private one, using its own
+  `TMPDIR` and `XDG_DATA_HOME` and no `--vnc`.
+- Nothing was cut.

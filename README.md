@@ -1,40 +1,46 @@
 # pebble-chronoscape
 
-A Pebble watchapp/watchface written in C using the Pebble SDK.
+A watchface for the [Pebble Time 2](https://developer.repebble.com) (the `emery` platform) that shows the time, a weather banner and conditions from the US National Weather Service, and your battery, heart rate and steps.
 
-## Screenshots
+![The watchface: a weather banner, conditions, the date and time, and a status line](docs/images/screenshot.png)
 
+From the top:
 
+- **Banner:** a picture of the current conditions at dawn, day, dusk or night.
+- **Weather:** temperature, dew point, wind and chance of precipitation.
+- **Time box:** date, the day of the week as seven circles, and the time.
+- **Status:** battery, heart rate and steps.
 
-## Building & running
+## Install
+
+You build it yourself. You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Bold.ttf`, which is not in this repository: take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads) and copy it to `resources/fonts/`.
 
 ```sh
-pebble build                          # build for all targetPlatforms
-pebble install --emulator emery       # install on the emery emulator
-pebble install --phone <ip>           # install to a paired phone
+pebble build
+pebble install --cloudpebble   # sends it to your watch through your phone
 ```
 
-## Target platforms
+Then set your city and state in the watchface's settings in the Pebble phone app. Weather works for US locations only.
 
-`targetPlatforms` in `package.json` controls which watches you build for. The
-modern Pebble hardware is **emery** (Pebble Time 2), **gabbro** (Pebble Round
-2), and **flint** (Pebble 2 Duo); the original Pebble platforms (aplite,
-basalt, chalk, diorite) are included by default for backwards compatibility.
+## Status
 
-## Project layout
-
-```
-src/c/           C source for the watchapp
-src/pkjs/        PebbleKit JS (phone-side) source, if any
-worker_src/c/    Background worker source, if any
-resources/       Images, fonts, and other bundled resources
-package.json     Project metadata (UUID, platforms, resources, message keys)
-wscript          Build rules — usually no need to edit
-```
-
-By default this project is configured as a watchapp. To make it a watchface,
-set `pebble.watchapp.watchface` to `true` in `package.json`.
+Active. A personal project by one maintainer, built for the Pebble Time 2 only.
 
 ## Documentation
 
-Full SDK docs, tutorials, and API reference: <https://developer.repebble.com>
+For wearers, in the [user guide](docs/user-guide.md):
+
+- [Install the watchface](docs/user-guide.md#install-the-watchface)
+- [Read the face](docs/user-guide.md#read-the-face)
+- [Settings](docs/user-guide.md#settings)
+- [Troubleshooting](docs/user-guide.md#troubleshooting)
+
+For developers, in the [developer guide](docs/developer-guide.md):
+
+- [Getting started](docs/developer-guide.md#getting-started)
+- [Architecture](docs/developer-guide.md#architecture)
+- [How to make changes](docs/developer-guide.md#how-to-make-changes)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
