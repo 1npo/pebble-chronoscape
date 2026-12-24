@@ -39,11 +39,11 @@ The wind arrow points to where the wind comes **from**. City, units and the firs
 
 ## Build and install
 
-You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Bold.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
+You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
 
 ```sh
 mkdir -p resources/fonts
-cp <path to>/IosevkaTermNerdFont-Bold.ttf resources/fonts/
+cp <path to>/IosevkaTermNerdFont-Heavy.ttf resources/fonts/
 env -u CFLAGS pebble build     # drops host CFLAGS, which the ARM compiler rejects
 pebble install --cloudpebble   # sends it to your watch through your phone
 ```

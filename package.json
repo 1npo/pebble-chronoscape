@@ -47,7 +47,7 @@
                 {
                     "type": "font",
                     "name": "FONT_TIME_60",
-                    "file": "fonts/IosevkaTermNerdFont-Bold.ttf",
+                    "file": "fonts/IosevkaTermNerdFont-Heavy.ttf",
                     "characterRegex": "[0-9]"
                 },
                 {

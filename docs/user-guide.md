@@ -13,7 +13,7 @@ How to install, set up and read the pebble-chronoscape watchface. To change its 
 
 You need a Pebble Time 2 paired with the Pebble phone app, and a computer with the [Pebble SDK](https://developer.repebble.com).
 
-1. **Add the font.** Download `IosevkaTerm.zip` from the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads) and copy `IosevkaTermNerdFont-Bold.ttf` from it to `resources/fonts/` in your clone, creating the folder. Without it, the build stops with `FileNotFoundError`.
+1. **Add the font.** Download `IosevkaTerm.zip` from the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads) and copy `IosevkaTermNerdFont-Heavy.ttf` from it to `resources/fonts/` in your clone, creating the folder. Without it, the build stops with `FileNotFoundError`.
 2. **Sign in once.** Run `pebble login --cloudpebble`.
 3. **Build and send it to your watch.**
 

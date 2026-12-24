@@ -361,3 +361,5 @@ Built 2026-12-23 on `feat/status-string`, and approved on the watch the same day
 - Nothing was cut.
 - Before merging, the README was expanded on the model of `pebble-eco-stopwatch`,
   with screenshots in `docs/screenshots/`.
+- Later the same day, at the user's request, the time font changed from
+  IosevkaTerm Bold to Heavy, still at 60.
