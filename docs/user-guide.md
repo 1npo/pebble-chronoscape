@@ -28,7 +28,7 @@ To upgrade, pull the new code and repeat step 3. To remove it, delete the watchf
 
 ## Read the face
 
-![The watchface on a partly cloudy morning](screenshots/partly-cloudy-day.png)
+![The watchface on a partly cloudy morning](screenshots/emery_partly-cloudy-day.png)
 
 ### Banner
 

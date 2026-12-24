@@ -10,6 +10,7 @@ How to build, test and change pebble-chronoscape. To install and use it, see the
 - [Testing](#testing)
 - [Code conventions](#code-conventions)
 - [Build and release](#build-and-release)
+- [Publish to the app store](#publish-to-the-app-store)
 - [Debugging](#debugging)
 - [Gotchas](#gotchas)
 - [LLM prompts](#llm-prompts)
@@ -132,7 +133,7 @@ Message key numbers are in `build/js/message_keys.json` after a build.
 
 ### Update the screenshots
 
-The images in `docs/screenshots/` are emulator captures with sample values. Set battery, heart rate, steps and time as above, send weather with `pebble send-app-message`, then run `pebble screenshot --emulator emery --vnc --no-open docs/screenshots/<name>.png`.
+The images in `docs/screenshots/` are emulator captures with sample values. Set battery, heart rate, steps and time as above, send weather with `pebble send-app-message`, then run `pebble screenshot --emulator emery --vnc --no-open docs/screenshots/<name>.png`. Start each name with `emery_`, which the store uses to tell the platform.
 
 ## Code conventions
 
@@ -140,7 +141,62 @@ C uses the Linux kernel style in `.clang-format`. JavaScript is ES5 with tabs; n
 
 ## Build and release
 
-The version is `version` in `package.json`. There is no CI and no published release: install with `pebble install --cloudpebble`.
+The version is `version` in `package.json`. There is no CI: install on your own watch with `pebble install --cloudpebble`, and release with the steps below.
+
+## Publish to the app store
+
+`pebble publish` uploads to the Pebble Appstore. The listing text is in [store/description.md](store/description.md).
+
+> [!IMPORTANT]
+> Every `pebble publish` goes live at once. The tool marks uploads as published even without `--is-published`.
+
+Before the first release:
+
+- Make the GitHub repository public, or the listing's source link fails for everyone else. Check the history for private data first.
+- Build from a clean, pushed `main`, with the font in `resources/fonts/`.
+- Install that build on your watch and check it.
+
+### First release
+
+1. Sign in, unless `pebble login --status` already says you are.
+
+   ```sh
+   pebble login
+   ```
+
+2. Publish. The first run also creates your developer account if you have none.
+
+   ```sh
+   env -u CFLAGS pebble publish --no-gif-all-platforms --release-notes "First release."
+   ```
+
+3. Answer the prompts:
+
+   | Prompt | Answer |
+   |---|---|
+   | App name | `Chronoscape` |
+   | Version | Press Enter to keep the one from `package.json` |
+   | Short description | The description from [store/description.md](store/description.md) |
+   | Source URL | Press Enter to keep the GitHub address |
+   | Screenshot source | `2`, local files |
+   | File path | Each file listed in [store/description.md](store/description.md#screenshots-to-upload), one at a time, then an empty line |
+
+   `--no-gif-all-platforms` and source `2` avoid capturing from the emulator, which would upload a face with no weather.
+
+4. Open the listing in the store and check the text and screenshots. You can edit them in the web dashboard.
+
+### Later releases
+
+1. Raise `version` in `package.json` and merge it to `main`. The store needs a new version for each release.
+2. Publish:
+
+   ```sh
+   env -u CFLAGS pebble publish --no-gif-all-platforms --release-notes "<what changed>"
+   ```
+
+   At the screenshot source prompt, choose `3` (no new screenshots) unless the face looks different.
+
+Keep the `uuid` in `package.json`: the store uses it to match a release to its listing.
 
 ## Debugging
 
