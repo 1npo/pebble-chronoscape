@@ -66,7 +66,7 @@ flowchart LR
 | `main.c` | Window, tick and inbox handlers |
 | `layout.h` | All geometry |
 | `time_box.c` | Date, day circles, time, A/P, week start |
-| `weather.c` | Banner, weather line, saved weather |
+| `weather.c` | Banner, condition, weather line, saved weather |
 | `status.c` | Battery, heart rate, steps |
 | `icons.c` | Icons drawn from text patterns |
 
@@ -74,7 +74,7 @@ Each screen region is its own module with a `load` and `unload`. A new region fo
 
 ### Messages
 
-`index.js` sends values as integers; `-32768` means missing. `WxStatus` is non-zero for failures (see `STATUS` in `encode.js`). `WeekStart` travels with every weather or status message, and by itself when settings are saved, because a refresh already in flight would swallow it. The watch handles it before `WxStatus`, which returns early on failures.
+`index.js` sends values as integers, where `-32768` means missing, and the condition as a string of up to 39 characters. `WxStatus` is non-zero for failures (see `STATUS` in `encode.js`). `WeekStart` travels with every weather or status message, and by itself when settings are saved, because a refresh already in flight would swallow it. The watch handles it before `WxStatus`, which returns early on failures.
 
 ### Saved on the watch
 

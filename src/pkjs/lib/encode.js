@@ -31,6 +31,15 @@ function bannerIndex(obs, period, sun) {
 	return i;
 }
 
+// Fits the watch's buffer. The watch ellipsizes what doesn't fit the screen.
+var CONDITION_MAX = 39;
+
+// What the station reports, else what the forecast says for this hour.
+function condition(obs, period) {
+	var text = obs.textDescription || (period && period.shortForecast) || '';
+	return text.toUpperCase().slice(0, CONDITION_MAX);
+}
+
 // obs: NWS observation `properties`. units: 'us' | 'si'.
 // period: current hourly forecast period, or null. sun: {sunrise, sunset, now}.
 function encodeCurrent(obs, units, period, sun) {
@@ -59,7 +68,8 @@ function encodeCurrent(obs, units, period, sun) {
 		CurWindSpeed: orMissing(ws),
 		CurWindGust: orMissing(wg),
 		CurPrecip: orMissing(precip),
-		BannerIndex: bannerIndex(obs, period, sun)
+		BannerIndex: bannerIndex(obs, period, sun),
+		CurCondition: condition(obs, period)
 	};
 }
 

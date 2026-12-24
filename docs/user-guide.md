@@ -34,6 +34,10 @@ To upgrade, pull the new code and repeat step 3. To remove it, delete the watchf
 
 A picture of the sky: clear, cloud, rain, snow, fog, smoke and so on. It has separate versions for dawn, day, dusk and night. Dawn and dusk last 40 minutes either side of sunrise and sunset.
 
+### Condition
+
+The sky in words, as the weather station reports it, such as `PARTLY CLOUDY`. If the station says nothing, it is the forecast for the current hour. A long description ends in `...`.
+
 ### Weather
 
 | Icon | Value |
@@ -83,7 +87,7 @@ The last weather is saved on the watch and shown at once after a restart.
 
 ## Troubleshooting
 
-These messages take the place of the weather line. The banner stays as it was.
+These messages take the place of the weather line, and the condition is hidden. The banner stays as it was.
 
 | Message or symptom | Cause and fix |
 |---|---|

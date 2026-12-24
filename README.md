@@ -23,6 +23,7 @@ The screenshots come from the emulator with sample values.
 | From the top | Shows |
 |---|---|
 | Banner | The sky now: 20 conditions, each at dawn, day, dusk and night |
+| Condition | The sky in words, such as `PARTLY CLOUDY` |
 | Weather | 🌡 temperature, 💧 dew point, wind arrow and speed (`G` for gusts), ☂ chance of precipitation |
 | Time box | Date, seven circles for the week with today filled, and the time |
 | Status | Battery, heart rate and today's steps |

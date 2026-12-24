@@ -8,7 +8,8 @@
 /* Phase 1 saved the formatted string under this key. */
 #define OLD_PERSIST_KEY 1
 #define WX_PERSIST_KEY 2
-#define WX_VERSION 1
+#define WX_VERSION 2
+#define CONDITION_SIZE 40
 
 typedef struct {
 	int32_t version;
@@ -20,10 +21,12 @@ typedef struct {
 	int32_t wind_gust;
 	int32_t precip;
 	int32_t banner; /* -1 until the phone has named one */
+	char condition[CONDITION_SIZE];
 } Weather;
 
 static Layer *s_box_layer;
 static GBitmap *s_banner;
+static TextLayer *s_condition_layer;
 static Layer *s_text_layer;
 static Weather s_weather;
 static bool s_have_weather;
@@ -227,6 +230,10 @@ static void text_update_proc(Layer *layer, GContext *ctx)
 static void set_status(const char *status)
 {
 	s_status = status;
+	/* The condition belongs to the values, so a status hides both. */
+	text_layer_set_text(s_condition_layer, !status && s_have_weather ?
+						       s_weather.condition :
+						       "");
 	layer_mark_dirty(s_text_layer);
 }
 
@@ -279,6 +286,13 @@ void weather_handle_message(DictionaryIterator *iter)
 	    !read_int(iter, MESSAGE_KEY_BannerIndex, &banner)) {
 		return;
 	}
+	const Tuple *condition = dict_find(iter, MESSAGE_KEY_CurCondition);
+
+	if (!condition) {
+		return;
+	}
+	snprintf(next.condition, sizeof(next.condition), "%s",
+		 condition->value->cstring);
 
 	/* No match keeps whatever banner is up. */
 	next.banner = s_have_weather ? s_weather.banner : -1;
@@ -303,6 +317,7 @@ static void restore_weather(void)
 			 s_weather.version == WX_VERSION;
 	if (s_have_weather) {
 		show_banner(s_weather.banner);
+		set_status(NULL);
 	}
 }
 
@@ -323,6 +338,18 @@ void weather_load(Layer *parent)
 	layer_set_update_proc(s_box_layer, box_update_proc);
 	layer_add_child(parent, s_box_layer);
 
+	s_condition_layer =
+		text_layer_create(GRect(BOX_X, WX_COND_Y, BOX_W, WX_COND_H));
+	text_layer_set_background_color(s_condition_layer, GColorClear);
+	text_layer_set_text_color(s_condition_layer, GColorBlack);
+	/* Regular weight, to sit lighter than the bold values below. */
+	text_layer_set_font(s_condition_layer,
+			    fonts_get_system_font(FONT_KEY_GOTHIC_18));
+	text_layer_set_text_alignment(s_condition_layer, GTextAlignmentCenter);
+	text_layer_set_overflow_mode(s_condition_layer,
+				     GTextOverflowModeTrailingEllipsis);
+	layer_add_child(parent, text_layer_get_layer(s_condition_layer));
+
 	s_text_layer = layer_create(GRect(BOX_X, WX_TEXT_Y, BOX_W, WX_TEXT_H));
 	layer_set_update_proc(s_text_layer, text_update_proc);
 	layer_add_child(parent, s_text_layer);
@@ -333,6 +360,7 @@ void weather_load(Layer *parent)
 void weather_unload(void)
 {
 	layer_destroy(s_text_layer);
+	text_layer_destroy(s_condition_layer);
 	if (s_banner) {
 		gbitmap_destroy(s_banner);
 		s_banner = NULL;

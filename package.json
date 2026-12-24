@@ -35,6 +35,7 @@
             "CurWindGust",
             "CurPrecip",
             "BannerIndex",
+            "CurCondition",
             "City",
             "State",
             "Units",
