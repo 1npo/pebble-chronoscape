@@ -26,6 +26,19 @@ static Pattern s_calm = {
 	"#     #", " #   # ", "  ###  ", "       ", "       ",
 };
 
+static Pattern s_heart = {
+	"           ", " ###   ### ", "##### #####", "###########",
+	"###########", " ######### ", "  #######  ", "   #####   ",
+	"    ###    ", "     #     ", "           ",
+};
+
+/* A bare sole and toes. */
+static Pattern s_foot = {
+	" ## ## # ", " ## ## # ", "         ", " ####### ",
+	"######## ", "######## ", " ######  ", "  ####   ",
+	"  ####   ", " #####   ", "  ###    ",
+};
+
 /* The other six arrows are quarter turns of these two. */
 static Pattern s_arrow_n = {
 	"     #     ", "    ###    ", "   #####   ", "  #######  ",
@@ -50,6 +63,10 @@ static const char *const *pattern_for(IconId icon)
 		return s_umbrella;
 	case ICON_CALM:
 		return s_calm;
+	case ICON_HEART:
+		return s_heart;
+	case ICON_FOOT:
+		return s_foot;
 	default:
 		return (icon - ICON_ARROW_N) % 2 ? s_arrow_ne : s_arrow_n;
 	}

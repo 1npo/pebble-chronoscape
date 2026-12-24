@@ -1,5 +1,6 @@
 #include <pebble.h>
 
+#include "status.h"
 #include "time_box.h"
 #include "weather.h"
 
@@ -15,6 +16,12 @@ static void tick_handler(struct tm *tick_time, TimeUnits units_changed)
 
 static void inbox_received_callback(DictionaryIterator *iter, void *context)
 {
+	const Tuple *week_start = dict_find(iter, MESSAGE_KEY_WeekStart);
+
+	/* Before the weather, which returns early on a status message. */
+	if (week_start) {
+		time_box_set_week_start(week_start->value->int32);
+	}
 	weather_handle_message(iter);
 }
 
@@ -26,10 +33,12 @@ static void main_window_load(Window *window)
 	weather_load(root);
 	time_box_load(root);
 	time_box_update(localtime(&now));
+	status_load(root);
 }
 
 static void main_window_unload(Window *window)
 {
+	status_unload();
 	time_box_unload();
 	weather_unload();
 }

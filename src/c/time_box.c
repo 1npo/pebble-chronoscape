@@ -1,6 +1,8 @@
 #include "time_box.h"
 #include "layout.h"
 
+#define WEEK_START_PERSIST_KEY 4
+
 static Layer *s_layer;
 static GFont s_time_font;
 static char s_hour_text[4];
@@ -75,11 +77,24 @@ static void update_proc(Layer *layer, GContext *ctx)
 
 void time_box_load(Layer *parent)
 {
+	if (persist_exists(WEEK_START_PERSIST_KEY)) {
+		s_week_start = persist_read_int(WEEK_START_PERSIST_KEY);
+	}
 	s_time_font = fonts_load_custom_font(
 		resource_get_handle(RESOURCE_ID_FONT_TIME_60));
 	s_layer = layer_create(GRect(BOX_X, TIME_BOX_Y, BOX_W, TIME_BOX_H));
 	layer_set_update_proc(s_layer, update_proc);
 	layer_add_child(parent, s_layer);
+}
+
+void time_box_set_week_start(int wday)
+{
+	if (wday < 0 || wday > 6 || wday == s_week_start) {
+		return;
+	}
+	s_week_start = wday;
+	persist_write_int(WEEK_START_PERSIST_KEY, wday);
+	layer_mark_dirty(s_layer);
 }
 
 void time_box_unload(void)
