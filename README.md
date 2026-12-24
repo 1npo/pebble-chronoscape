@@ -41,7 +41,7 @@ The wind arrow points to where the wind comes **from**. City, units and the firs
 
 ## Build and install
 
-To change the watchface or run your own build; otherwise install it from the Appstore. You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
+To just wear the watchface, install it from the Appstore. To build it yourself, you need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
 
 ```sh
 mkdir -p resources/fonts
