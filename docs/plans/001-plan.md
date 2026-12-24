@@ -264,7 +264,26 @@ against the weather outside.
 
 ### Results
 
-_Not started._
+Built 2026-12-23 on `feat/live-weather`. Not yet reviewed on the watch.
+
+- Phone: `nws.getConditions()` replaces `getLatestObservation()` and returns the
+  observation, the current hourly period (or null) and sunrise and sunset.
+  `test/nws.test.js` checks that a failed forecast doesn't fail the refresh.
+- Watch: the string is drawn by a custom layer in `weather.c`. Icons are pixel
+  patterns in `icons.c`; six of the arrows are rotations of the other two.
+  Saved data is persist key 2, and the old key 1 is deleted at launch.
+- Layout, in `layout.h`: icons at y=8 in the string's layer, 2 px before the
+  value and 7 px between pairs (1 and 4 when tight).
+- Calm and unknown direction show a small circle before the speed (`0` or `--`).
+- Not in the plan: a gust is hidden when the wind speed is missing, which
+  otherwise showed `--g24`.
+- Checked in the emulator with Denver, CO against NWS at the same moment. KBKF
+  had no icon or description, so the banner came from the forecast. All 8 arrows
+  and the wide case fit; the wide case drops the gust.
+- At the user's request, words and letters in the weather string are capitals:
+  the gust is `9G25`, and the status messages are `SET CITY`, `NO NETWORK` and so
+  on. Phase 3 writes its docs with these spellings.
+- Nothing was cut.
 
 ## Phase 3: Status string, week-start setting, docs
 

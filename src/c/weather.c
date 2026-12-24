@@ -1,17 +1,34 @@
 #include "weather.h"
+#include "icons.h"
 #include "layout.h"
 #include "wx_banners.h"
 
 #define WX_MISSING (-32768)
 #define WX_STALE_SECS (2 * 60 * 60)
-#define WX_PERSIST_KEY 1
+/* Phase 1 saved the formatted string under this key. */
+#define OLD_PERSIST_KEY 1
+#define WX_PERSIST_KEY 2
+#define WX_VERSION 1
 
-#define BANNER_SKC_DAY 1
+typedef struct {
+	int32_t version;
+	int32_t obs_time;
+	int32_t temp;
+	int32_t dewpoint;
+	int32_t wind_dir;
+	int32_t wind_speed;
+	int32_t wind_gust;
+	int32_t precip;
+	int32_t banner; /* -1 until the phone has named one */
+} Weather;
 
 static Layer *s_box_layer;
 static GBitmap *s_banner;
-static TextLayer *s_text_layer;
-static char s_text[32];
+static Layer *s_text_layer;
+static Weather s_weather;
+static bool s_have_weather;
+/* Shown in place of the values while set. */
+static const char *s_status;
 
 /* Paint the pixels outside the rounded corners in the background color. */
 static void clear_corners(GContext *ctx, GRect rect, int radius)
@@ -70,10 +87,32 @@ static void show_banner(int index)
 	layer_mark_dirty(s_box_layer);
 }
 
-static void set_text(const char *text)
+typedef struct {
+	IconId icon;
+	char text[12];
+} Item;
+
+#define ITEM_COUNT 4
+#define ITEM_WIND 2
+
+static GFont text_font(void)
 {
-	snprintf(s_text, sizeof(s_text), "%s", text);
-	text_layer_set_text(s_text_layer, s_text);
+	return fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD);
+}
+
+static int text_width(const char *text)
+{
+	return graphics_text_layout_get_content_size(
+		       text, text_font(), GRect(0, 0, 200, WX_TEXT_H),
+		       GTextOverflowModeWordWrap, GTextAlignmentLeft)
+		.w;
+}
+
+static void draw_string(GContext *ctx, const char *text, GRect rect,
+			GTextAlignment alignment)
+{
+	graphics_draw_text(ctx, text, text_font(), rect,
+			   GTextOverflowModeWordWrap, alignment, NULL);
 }
 
 static void format_value(char *buf, size_t size, const char *fmt, int value)
@@ -85,29 +124,120 @@ static void format_value(char *buf, size_t size, const char *fmt, int value)
 	}
 }
 
-static void format_weather(char *buf, size_t size, int temp, int humidity,
-			   int dir, int speed, int gust, bool stale)
+static IconId wind_icon(void)
 {
-	static const char *const compass[] = { "N", "NE", "E", "SE",
-					       "S", "SW", "W", "NW" };
-	const char *d = "";
-	char t[8], h[8], w[8], g[8] = "";
+	const int dir = s_weather.wind_dir;
 
-	format_value(t, sizeof(t), "%d\xc2\xb0", temp);
-	format_value(h, sizeof(h), "%d%%", humidity);
-	if (speed == 0) {
-		/* Calm is reported as direction 0, which would read "N0". */
-		snprintf(w, sizeof(w), "calm");
-	} else {
-		format_value(w, sizeof(w), "%d", speed);
-		if (dir != WX_MISSING) {
-			d = compass[((dir + 22) / 45) % 8];
-		}
+	if (dir == WX_MISSING || s_weather.wind_speed == 0) {
+		return ICON_CALM;
 	}
-	if (gust != WX_MISSING) {
-		snprintf(g, sizeof(g), "g%d", gust);
+	return ICON_ARROW_N + ((dir * 2 + 45) / 90) % 8;
+}
+
+static void format_items(Item items[ITEM_COUNT], bool with_gust)
+{
+	Item *wind = &items[ITEM_WIND];
+
+	items[0].icon = ICON_THERMOMETER;
+	format_value(items[0].text, sizeof(items[0].text), "%d\xc2\xb0",
+		     s_weather.temp);
+	items[1].icon = ICON_DROPLET;
+	format_value(items[1].text, sizeof(items[1].text), "%d\xc2\xb0",
+		     s_weather.dewpoint);
+	wind->icon = wind_icon();
+	format_value(wind->text, sizeof(wind->text), "%d",
+		     s_weather.wind_speed);
+	if (with_gust && s_weather.wind_speed != WX_MISSING &&
+	    s_weather.wind_gust != WX_MISSING) {
+		const size_t used = strlen(wind->text);
+
+		snprintf(wind->text + used, sizeof(wind->text) - used, "G%d",
+			 (int)s_weather.wind_gust);
 	}
-	snprintf(buf, size, "%s%s %s %s%s%s", stale ? "~" : "", t, h, d, w, g);
+	items[3].icon = ICON_UMBRELLA;
+	format_value(items[3].text, sizeof(items[3].text), "%d%%",
+		     s_weather.precip);
+}
+
+static int items_width(const Item items[ITEM_COUNT], bool stale, int icon_gap,
+		       int item_gap)
+{
+	int width = stale ? text_width("~") : 0;
+
+	for (int i = 0; i < ITEM_COUNT; i++) {
+		width += icon_width(items[i].icon) + icon_gap +
+			 text_width(items[i].text);
+	}
+	return width + (ITEM_COUNT - 1) * item_gap;
+}
+
+static void text_update_proc(Layer *layer, GContext *ctx)
+{
+	const GRect bounds = layer_get_bounds(layer);
+
+	graphics_context_set_text_color(ctx, GColorBlack);
+	graphics_context_set_stroke_color(ctx, GColorBlack);
+
+	if (s_status) {
+		draw_string(ctx, s_status, bounds, GTextAlignmentCenter);
+		return;
+	}
+	if (!s_have_weather) {
+		return;
+	}
+
+	const bool stale = s_weather.obs_time != WX_MISSING &&
+			   time(NULL) - s_weather.obs_time > WX_STALE_SECS;
+	int icon_gap = WX_ICON_GAP;
+	int item_gap = WX_ITEM_GAP;
+	Item items[ITEM_COUNT];
+
+	format_items(items, true);
+	int width = items_width(items, stale, icon_gap, item_gap);
+
+	/* Too wide: give up the gust first, then some of the space. */
+	if (width > bounds.size.w) {
+		format_items(items, false);
+		width = items_width(items, stale, icon_gap, item_gap);
+	}
+	if (width > bounds.size.w) {
+		icon_gap = WX_ICON_GAP_TIGHT;
+		item_gap = WX_ITEM_GAP_TIGHT;
+		width = items_width(items, stale, icon_gap, item_gap);
+	}
+
+	int x = (bounds.size.w - width) / 2;
+
+	if (stale) {
+		draw_string(ctx, "~", GRect(x, 0, text_width("~"), WX_TEXT_H),
+			    GTextAlignmentLeft);
+		x += text_width("~");
+	}
+	for (int i = 0; i < ITEM_COUNT; i++) {
+		const int w = text_width(items[i].text);
+
+		icon_draw(ctx, items[i].icon, GPoint(x, WX_ICON_Y));
+		x += icon_width(items[i].icon) + icon_gap;
+		draw_string(ctx, items[i].text, GRect(x, 0, w, WX_TEXT_H),
+			    GTextAlignmentLeft);
+		x += w + item_gap;
+	}
+}
+
+static void set_status(const char *status)
+{
+	s_status = status;
+	layer_mark_dirty(s_text_layer);
+}
+
+static bool read_int(DictionaryIterator *iter, uint32_t key, int32_t *value)
+{
+	const Tuple *tuple = dict_find(iter, key);
+
+	if (tuple) {
+		*value = tuple->value->int32;
+	}
+	return tuple != NULL;
 }
 
 void weather_handle_message(DictionaryIterator *iter)
@@ -120,40 +250,60 @@ void weather_handle_message(DictionaryIterator *iter)
 	case 0:
 		break;
 	case 1:
-		set_text("No data");
+		set_status("NO DATA");
 		return;
 	case 3:
-		set_text("No network");
+		set_status("NO NETWORK");
 		return;
 	case 4:
-		set_text("City not found");
+		set_status("CITY NOT FOUND");
 		return;
 	case 5:
-		set_text("Set city");
+		set_status("SET CITY");
 		return;
 	default:
-		set_text("Error");
+		set_status("ERROR");
 		return;
 	}
 
-	Tuple *obs = dict_find(iter, MESSAGE_KEY_ObsTime);
-	Tuple *temp = dict_find(iter, MESSAGE_KEY_CurTemp);
-	Tuple *hum = dict_find(iter, MESSAGE_KEY_CurHumidity);
-	Tuple *dir = dict_find(iter, MESSAGE_KEY_CurWindDir);
-	Tuple *spd = dict_find(iter, MESSAGE_KEY_CurWindSpeed);
-	Tuple *gust = dict_find(iter, MESSAGE_KEY_CurWindGust);
-	if (!obs || !temp || !hum || !dir || !spd || !gust) {
+	Weather next = { .version = WX_VERSION };
+	int32_t banner;
+
+	if (!read_int(iter, MESSAGE_KEY_ObsTime, &next.obs_time) ||
+	    !read_int(iter, MESSAGE_KEY_CurTemp, &next.temp) ||
+	    !read_int(iter, MESSAGE_KEY_CurDewpoint, &next.dewpoint) ||
+	    !read_int(iter, MESSAGE_KEY_CurWindDir, &next.wind_dir) ||
+	    !read_int(iter, MESSAGE_KEY_CurWindSpeed, &next.wind_speed) ||
+	    !read_int(iter, MESSAGE_KEY_CurWindGust, &next.wind_gust) ||
+	    !read_int(iter, MESSAGE_KEY_CurPrecip, &next.precip) ||
+	    !read_int(iter, MESSAGE_KEY_BannerIndex, &banner)) {
 		return;
 	}
 
-	bool stale = obs->value->int32 != WX_MISSING &&
-		     time(NULL) - obs->value->int32 > WX_STALE_SECS;
-	char text[sizeof(s_text)];
-	format_weather(text, sizeof(text), temp->value->int32,
-		       hum->value->int32, dir->value->int32, spd->value->int32,
-		       gust->value->int32, stale);
-	set_text(text);
-	persist_write_string(WX_PERSIST_KEY, s_text);
+	/* No match keeps whatever banner is up. */
+	next.banner = s_have_weather ? s_weather.banner : -1;
+	if (banner >= 0 && banner < (int)ARRAY_LENGTH(WX_BANNERS)) {
+		if (banner != next.banner || !s_banner) {
+			show_banner(banner);
+		}
+		next.banner = banner;
+	}
+	s_weather = next;
+	s_have_weather = true;
+	persist_write_data(WX_PERSIST_KEY, &s_weather, sizeof(s_weather));
+	set_status(NULL);
+}
+
+static void restore_weather(void)
+{
+	persist_delete(OLD_PERSIST_KEY);
+	s_have_weather = persist_read_data(WX_PERSIST_KEY, &s_weather,
+					   sizeof(s_weather)) ==
+				 sizeof(s_weather) &&
+			 s_weather.version == WX_VERSION;
+	if (s_have_weather) {
+		show_banner(s_weather.banner);
+	}
 }
 
 void weather_request(void)
@@ -173,26 +323,16 @@ void weather_load(Layer *parent)
 	layer_set_update_proc(s_box_layer, box_update_proc);
 	layer_add_child(parent, s_box_layer);
 
-	show_banner(BANNER_SKC_DAY);
+	s_text_layer = layer_create(GRect(BOX_X, WX_TEXT_Y, BOX_W, WX_TEXT_H));
+	layer_set_update_proc(s_text_layer, text_update_proc);
+	layer_add_child(parent, s_text_layer);
 
-	s_text_layer =
-		text_layer_create(GRect(BOX_X, WX_TEXT_Y, BOX_W, WX_TEXT_H));
-	text_layer_set_background_color(s_text_layer, GColorClear);
-	text_layer_set_text_color(s_text_layer, GColorBlack);
-	text_layer_set_font(s_text_layer,
-			    fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD));
-	text_layer_set_text_alignment(s_text_layer, GTextAlignmentCenter);
-	layer_add_child(parent, text_layer_get_layer(s_text_layer));
-
-	if (persist_exists(WX_PERSIST_KEY)) {
-		persist_read_string(WX_PERSIST_KEY, s_text, sizeof(s_text));
-		text_layer_set_text(s_text_layer, s_text);
-	}
+	restore_weather();
 }
 
 void weather_unload(void)
 {
-	text_layer_destroy(s_text_layer);
+	layer_destroy(s_text_layer);
 	if (s_banner) {
 		gbitmap_destroy(s_banner);
 		s_banner = NULL;

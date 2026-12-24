@@ -1,4 +1,5 @@
 var http = require('./http');
+var encode = require('./encode');
 
 var API = 'https://api.weather.gov';
 var POINT_TTL_MS = 24 * 3600 * 1000;
@@ -6,7 +7,7 @@ var MAX_OBS_AGE_MS = 90 * 60 * 1000;
 var MAX_STATIONS = 3;
 
 function pointKey(loc) {
-	return 'pts:' + loc.lat + ',' + loc.lon;
+	return 'pts2:' + loc.lat + ',' + loc.lon;
 }
 
 function readCache(key) {
@@ -28,7 +29,11 @@ function fetchPoint(loc, cb) {
 			var ids = (st.features || []).map(function (f) {
 				return f.properties.stationIdentifier;
 			});
-			var entry = { at: Date.now(), forecastHourly: p.forecastHourly, stations: ids };
+			var astro = p.astronomicalData || {};
+			var entry = {
+				at: Date.now(), forecastHourly: p.forecastHourly, stations: ids,
+				sunrise: astro.sunrise, sunset: astro.sunset
+			};
 			try {
 				localStorage.setItem(key, JSON.stringify(entry));
 			} catch (e) {}
@@ -61,8 +66,19 @@ function tryStations(ids, i, cb) {
 	});
 }
 
-// cb(err, properties | null). null means no usable observation.
-function getLatestObservation(loc, cb) {
+// cb(period | null). Never fails: the forecast only adds to the observation.
+function getCurrentPeriod(url, cb) {
+	if (!url) return cb(null);
+	http.getJSON(url, function (err, json) {
+		if (err) return cb(null);
+		var periods = json.properties && json.properties.periods;
+		cb(encode.currentPeriod(periods, Date.now()));
+	});
+}
+
+// cb(err, {obs, period, sun} | null). null means no usable observation.
+// period is the current hourly forecast, or null if it couldn't be fetched.
+function getConditions(loc, cb) {
 	getPoint(loc, function (err, pt) {
 		if (err) return cb(err);
 		tryStations(pt.stations, 0, function (err2, obs) {
@@ -70,7 +86,11 @@ function getLatestObservation(loc, cb) {
 				// Cached URLs may have moved; drop the cache so the next refresh re-resolves.
 				try { localStorage.removeItem(pointKey(loc)); } catch (e) {}
 			}
-			cb(err2, obs);
+			if (err2 || !obs) return cb(err2, null);
+			getCurrentPeriod(pt.forecastHourly, function (period) {
+				var sun = { sunrise: pt.sunrise, sunset: pt.sunset };
+				cb(null, { obs: obs, period: period, sun: sun });
+			});
 		});
 	});
 }
@@ -79,13 +99,13 @@ function clearCache() {
 	var keys = [];
 	for (var i = 0; i < localStorage.length; i++) {
 		var k = localStorage.key(i);
-		if (k && k.indexOf('pts:') === 0) keys.push(k);
+		if (k && k.indexOf('pts2:') === 0) keys.push(k);
 	}
 	keys.forEach(function (k) { localStorage.removeItem(k); });
 }
 
 module.exports = {
 	getPoint: getPoint,
-	getLatestObservation: getLatestObservation,
+	getConditions: getConditions,
 	clearCache: clearCache
 };

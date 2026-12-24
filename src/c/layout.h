@@ -13,6 +13,12 @@
 
 #define WX_TEXT_Y 64
 #define WX_TEXT_H 22
+/* The rest of the weather string is relative to its own top. */
+#define WX_ICON_Y 8
+#define WX_ICON_GAP 2
+#define WX_ITEM_GAP 7
+#define WX_ICON_GAP_TIGHT 1
+#define WX_ITEM_GAP_TIGHT 4
 
 #define TIME_BOX_Y 93
 #define TIME_BOX_H 76
