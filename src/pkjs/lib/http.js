@@ -1,5 +1,5 @@
 var TIMEOUT_MS = 15000;
-var USER_AGENT = '(1npo/pebble-oni)';
+var USER_AGENT = '(1npo/pebble-chronoscape)';
 
 function getJSON(url, cb) {
 	var done = false;
