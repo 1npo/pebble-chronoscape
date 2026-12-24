@@ -13,7 +13,7 @@ How to install, set up and read the pebble-chronoscape watchface. To change its 
 
 You need a Pebble Time 2 paired with the Pebble phone app, and a computer with the [Pebble SDK](https://developer.repebble.com).
 
-1. **Add the font.** Download `IosevkaTerm.zip` from the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads) and copy `IosevkaTermNerdFont-Bold.ttf` from it to `resources/fonts/` in your clone, creating the folder. Without it, the build stops with `FileNotFoundError`.
+1. **Add the font.** Download `IosevkaTerm.zip` from the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads) and copy `IosevkaTermNerdFont-Heavy.ttf` from it to `resources/fonts/` in your clone, creating the folder. Without it, the build stops with `FileNotFoundError`.
 2. **Sign in once.** Run `pebble login --cloudpebble`.
 3. **Build and send it to your watch.**
 
@@ -33,6 +33,10 @@ To upgrade, pull the new code and repeat step 3. To remove it, delete the watchf
 ### Banner
 
 A picture of the sky: clear, cloud, rain, snow, fog, smoke and so on. It has separate versions for dawn, day, dusk and night. Dawn and dusk last 40 minutes either side of sunrise and sunset.
+
+### Condition
+
+The sky in words, as the weather station reports it, such as `PARTLY CLOUDY`. If the station says nothing, it is the forecast for the current hour. A long description ends in `...`.
 
 ### Weather
 
@@ -83,7 +87,7 @@ The last weather is saved on the watch and shown at once after a restart.
 
 ## Troubleshooting
 
-These messages take the place of the weather line. The banner stays as it was.
+These messages take the place of the weather line, and the condition is hidden. The banner stays as it was.
 
 | Message or symptom | Cause and fix |
 |---|---|

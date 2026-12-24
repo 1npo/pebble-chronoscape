@@ -23,6 +23,7 @@ The screenshots come from the emulator with sample values.
 | From the top | Shows |
 |---|---|
 | Banner | The sky now: 20 conditions, each at dawn, day, dusk and night |
+| Condition | The sky in words, such as `PARTLY CLOUDY` |
 | Weather | 🌡 temperature, 💧 dew point, wind arrow and speed (`G` for gusts), ☂ chance of precipitation |
 | Time box | Date, seven circles for the week with today filled, and the time |
 | Status | Battery, heart rate and today's steps |
@@ -38,11 +39,11 @@ The wind arrow points to where the wind comes **from**. City, units and the firs
 
 ## Build and install
 
-You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Bold.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
+You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
 
 ```sh
 mkdir -p resources/fonts
-cp <path to>/IosevkaTermNerdFont-Bold.ttf resources/fonts/
+cp <path to>/IosevkaTermNerdFont-Heavy.ttf resources/fonts/
 env -u CFLAGS pebble build     # drops host CFLAGS, which the ARM compiler rejects
 pebble install --cloudpebble   # sends it to your watch through your phone
 ```

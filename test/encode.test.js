@@ -58,4 +58,10 @@ assert.strictEqual(e.encodeCurrent(blank, 'us', null, sun).BannerIndex, -1);
 assert.strictEqual(
 	e.encodeCurrent(blank, 'us', { probabilityOfPrecipitation: { value: null } }, sun).CurPrecip,
 	e.MISSING);
+// Condition: the observation's words, else the forecast's, in capitals.
+assert.strictEqual(e.encodeCurrent(seen, 'us', period, sun).CurCondition, 'CLOUDY');
+assert.strictEqual(fallback.CurCondition, 'LIGHT RAIN');
+assert.strictEqual(e.encodeCurrent(blank, 'us', null, sun).CurCondition, '');
+var wordy = { textDescription: new Array(20).join('rain ') };
+assert.strictEqual(e.encodeCurrent(wordy, 'us', null, sun).CurCondition.length, 39);
 console.log('ok');
