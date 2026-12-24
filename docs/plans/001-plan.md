@@ -174,7 +174,24 @@ the zip's `README.md`.
 
 ### Results
 
-_Not started._
+Built 2026-12-23 on `feat/new-layout`. Not yet reviewed on the watch.
+
+- **Open:** `src/pkjs/lib/http.js` line 2 still says `pebble-oni`. A privacy
+  plugin blocked the edit because of the contact address on that line. The user
+  decides what the line should say. Until then `git grep pebble-oni` also matches
+  that file.
+- Final layout: as planned, except the weather string is at y=64 (was 65). Inside
+  the time box: date text at (5, 0), circles centered on y=12, time at y=16, A/P
+  at y=54, which puts it level with the bottom of the digits.
+- `wx_banners.h` was reformatted with `clang-format` so the check passes.
+- The banner function is `show_banner()` in `weather.c`, private to that file. The
+  first day of the week is `s_week_start` in `time_box.c`.
+- Checked in the emulator: 12:58 PM on a Monday, 8:08 AM on a Sunday, and
+  10:58 PM and 20:47 (24-hour) on `Wed Nov 30`. No city was set, so the only
+  weather string seen was `Set city`.
+- When changing the emulator's time, change the minute too. Going from 08:08 to
+  20:08 once left the old time on screen.
+- Nothing was cut.
 
 ## Phase 2: Live banner and weather string
 
