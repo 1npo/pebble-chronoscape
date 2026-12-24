@@ -1,5 +1,5 @@
 {
-    "name": "pebble-oni",
+    "name": "pebble-chronoscape",
     "author": "MakeAwesomeHappen",
     "version": "1.0.0",
     "keywords": [
@@ -10,7 +10,7 @@
         "@rebble/clay": "^1.1.0"
     },
     "pebble": {
-        "displayName": "pebble-oni",
+        "displayName": "pebble-chronoscape",
         "uuid": "bfb81ea0-2e2a-4321-a7e7-3b26eb990136",
         "sdkVersion": "3",
         "enableMultiJS": true,

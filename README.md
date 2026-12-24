@@ -1,4 +1,4 @@
-# pebble-oni
+# pebble-chronoscape
 
 A Pebble watchapp/watchface written in C using the Pebble SDK.
 

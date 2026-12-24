@@ -1,3 +1,4 @@
 build/
 BerkeleyMono*.ttf
 node_modules/
+.lock-waf*
