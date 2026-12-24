@@ -8,10 +8,10 @@
 #define BOX_RADIUS 6
 
 /* Weather box: a 175x45 banner inside a 1 px border. */
-#define WX_BOX_Y 12
+#define WX_BOX_Y 23
 #define WX_BOX_H 47
 
-#define WX_TEXT_Y 64
+#define WX_TEXT_Y 75
 #define WX_TEXT_H 22
 /* The rest of the weather string is relative to its own top. */
 #define WX_ICON_Y 8
@@ -20,7 +20,7 @@
 #define WX_ICON_GAP_TIGHT 1
 #define WX_ITEM_GAP_TIGHT 4
 
-#define TIME_BOX_Y 93
+#define TIME_BOX_Y 104
 #define TIME_BOX_H 76
 
 /* The rest are relative to the time box. */
@@ -49,7 +49,7 @@
 #define AMPM_W 9
 #define AMPM_H 18
 
-#define STATUS_Y 175
+#define STATUS_Y 186
 #define STATUS_H 22
 /* The rest are relative to the status string. */
 #define STATUS_ICON_Y 8

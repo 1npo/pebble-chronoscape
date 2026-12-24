@@ -352,4 +352,8 @@ Built 2026-12-23 on `feat/status-string`. Not yet reviewed on the watch.
 - The emulator is shared by every project on the machine. A `pebble-dark-nws`
   install took it over mid-test, so testing moved to a private one, using its own
   `TMPDIR` and `XDG_DATA_HOME` and no `--vnc`.
+- After the first build, at the user's request, all four elements moved down 11 px
+  to center them, with 23 px above and below: weather box y=23, weather string
+  y=75, time box y=104, status string y=186. These replace the y values above and
+  in the earlier phases.
 - Nothing was cut.
