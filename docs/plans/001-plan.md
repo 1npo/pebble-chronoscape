@@ -280,6 +280,9 @@ Built 2026-12-23 on `feat/live-weather`. Not yet reviewed on the watch.
 - Checked in the emulator with Denver, CO against NWS at the same moment. KBKF
   had no icon or description, so the banner came from the forecast. All 8 arrows
   and the wide case fit; the wide case drops the gust.
+- At the user's request, words and letters in the weather string are capitals:
+  the gust is `9G25`, and the status messages are `SET CITY`, `NO NETWORK` and so
+  on. Phase 3 writes its docs with these spellings.
 - Nothing was cut.
 
 ## Phase 3: Status string, week-start setting, docs

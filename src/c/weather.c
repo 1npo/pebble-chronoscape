@@ -151,7 +151,7 @@ static void format_items(Item items[ITEM_COUNT], bool with_gust)
 	    s_weather.wind_gust != WX_MISSING) {
 		const size_t used = strlen(wind->text);
 
-		snprintf(wind->text + used, sizeof(wind->text) - used, "g%d",
+		snprintf(wind->text + used, sizeof(wind->text) - used, "G%d",
 			 (int)s_weather.wind_gust);
 	}
 	items[3].icon = ICON_UMBRELLA;
@@ -250,19 +250,19 @@ void weather_handle_message(DictionaryIterator *iter)
 	case 0:
 		break;
 	case 1:
-		set_status("No data");
+		set_status("NO DATA");
 		return;
 	case 3:
-		set_status("No network");
+		set_status("NO NETWORK");
 		return;
 	case 4:
-		set_status("City not found");
+		set_status("CITY NOT FOUND");
 		return;
 	case 5:
-		set_status("Set city");
+		set_status("SET CITY");
 		return;
 	default:
-		set_status("Error");
+		set_status("ERROR");
 		return;
 	}
 
