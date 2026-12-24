@@ -2,6 +2,8 @@
 
 A watchface for the Pebble Time 2 that shows the time, a picture of the sky, current conditions from the US National Weather Service, and your battery, heart rate and steps.
 
+[Get it from the Pebble Appstore](https://apps.repebble.com/chronoscape_4dc07233fbf9463692c8df17).
+
 ## Screenshots
 
 The banner follows the weather and the time of day, and the battery changes color as it drains:
@@ -39,7 +41,7 @@ The wind arrow points to where the wind comes **from**. City, units and the firs
 
 ## Build and install
 
-You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
+To change the watchface or run your own build; otherwise install it from the Appstore. You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Heavy.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
 
 ```sh
 mkdir -p resources/fonts
