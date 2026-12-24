@@ -1,5 +1,5 @@
 {
-    "name": "pebble-oni",
+    "name": "pebble-chronoscape",
     "author": "MakeAwesomeHappen",
     "version": "1.0.0",
     "keywords": [
@@ -10,18 +10,12 @@
         "@rebble/clay": "^1.1.0"
     },
     "pebble": {
-        "displayName": "pebble-oni",
+        "displayName": "pebble-chronoscape",
         "uuid": "bfb81ea0-2e2a-4321-a7e7-3b26eb990136",
         "sdkVersion": "3",
         "enableMultiJS": true,
         "targetPlatforms": [
-            "aplite",
-            "basalt",
-            "chalk",
-            "diorite",
-            "emery",
-            "flint",
-            "gabbro"
+            "emery"
         ],
         "watchapp": {
             "watchface": true
@@ -45,7 +39,734 @@
             "ForecastHours"
         ],
         "resources": {
-            "media": []
+            "media": [
+                {
+                    "type": "font",
+                    "name": "FONT_TIME_60",
+                    "file": "fonts/IosevkaTermNerdFont-Bold.ttf",
+                    "characterRegex": "[0-9]"
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SKC_DAWN",
+                    "file": "images/skc_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SKC_DAY",
+                    "file": "images/skc_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SKC_DUSK",
+                    "file": "images/skc_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SKC_NIGHT",
+                    "file": "images/skc_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FEW_DAWN",
+                    "file": "images/few_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FEW_DAY",
+                    "file": "images/few_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FEW_DUSK",
+                    "file": "images/few_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FEW_NIGHT",
+                    "file": "images/few_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SCT_DAWN",
+                    "file": "images/sct_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SCT_DAY",
+                    "file": "images/sct_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SCT_DUSK",
+                    "file": "images/sct_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SCT_NIGHT",
+                    "file": "images/sct_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BKN_DAWN",
+                    "file": "images/bkn_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BKN_DAY",
+                    "file": "images/bkn_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BKN_DUSK",
+                    "file": "images/bkn_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BKN_NIGHT",
+                    "file": "images/bkn_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_OVC_DAWN",
+                    "file": "images/ovc_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_OVC_DAY",
+                    "file": "images/ovc_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_OVC_DUSK",
+                    "file": "images/ovc_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_OVC_NIGHT",
+                    "file": "images/ovc_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_MINUS_RA_DAWN",
+                    "file": "images/minus_ra_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_MINUS_RA_DAY",
+                    "file": "images/minus_ra_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_MINUS_RA_DUSK",
+                    "file": "images/minus_ra_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_MINUS_RA_NIGHT",
+                    "file": "images/minus_ra_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_DAWN",
+                    "file": "images/ra_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_DAY",
+                    "file": "images/ra_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_DUSK",
+                    "file": "images/ra_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_NIGHT",
+                    "file": "images/ra_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_HEAVY_DAWN",
+                    "file": "images/ra_heavy_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_HEAVY_DAY",
+                    "file": "images/ra_heavy_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_HEAVY_DUSK",
+                    "file": "images/ra_heavy_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_RA_HEAVY_NIGHT",
+                    "file": "images/ra_heavy_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TSRA_DAWN",
+                    "file": "images/tsra_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TSRA_DAY",
+                    "file": "images/tsra_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TSRA_DUSK",
+                    "file": "images/tsra_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TSRA_NIGHT",
+                    "file": "images/tsra_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SN_DAWN",
+                    "file": "images/sn_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SN_DAY",
+                    "file": "images/sn_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SN_DUSK",
+                    "file": "images/sn_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_SN_NIGHT",
+                    "file": "images/sn_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FG_DAWN",
+                    "file": "images/fg_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FG_DAY",
+                    "file": "images/fg_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FG_DUSK",
+                    "file": "images/fg_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FG_NIGHT",
+                    "file": "images/fg_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_WIND_DAWN",
+                    "file": "images/wind_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_WIND_DAY",
+                    "file": "images/wind_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_WIND_DUSK",
+                    "file": "images/wind_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_WIND_NIGHT",
+                    "file": "images/wind_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BLIZZARD_DAWN",
+                    "file": "images/blizzard_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BLIZZARD_DAY",
+                    "file": "images/blizzard_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BLIZZARD_DUSK",
+                    "file": "images/blizzard_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_BLIZZARD_NIGHT",
+                    "file": "images/blizzard_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FZRA_DAWN",
+                    "file": "images/fzra_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FZRA_DAY",
+                    "file": "images/fzra_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FZRA_DUSK",
+                    "file": "images/fzra_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FZRA_NIGHT",
+                    "file": "images/fzra_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FU_DAWN",
+                    "file": "images/fu_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FU_DAY",
+                    "file": "images/fu_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FU_DUSK",
+                    "file": "images/fu_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_FU_NIGHT",
+                    "file": "images/fu_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_DU_DAWN",
+                    "file": "images/du_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_DU_DAY",
+                    "file": "images/du_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_DU_DUSK",
+                    "file": "images/du_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_DU_NIGHT",
+                    "file": "images/du_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HOT_DAWN",
+                    "file": "images/hot_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HOT_DAY",
+                    "file": "images/hot_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HOT_DUSK",
+                    "file": "images/hot_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HOT_NIGHT",
+                    "file": "images/hot_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_COLD_DAWN",
+                    "file": "images/cold_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_COLD_DAY",
+                    "file": "images/cold_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_COLD_DUSK",
+                    "file": "images/cold_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_COLD_NIGHT",
+                    "file": "images/cold_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TOR_DAWN",
+                    "file": "images/tor_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TOR_DAY",
+                    "file": "images/tor_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TOR_DUSK",
+                    "file": "images/tor_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_TOR_NIGHT",
+                    "file": "images/tor_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HUR_DAWN",
+                    "file": "images/hur_dawn.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HUR_DAY",
+                    "file": "images/hur_day.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HUR_DUSK",
+                    "file": "images/hur_dusk.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                },
+                {
+                    "type": "bitmap",
+                    "name": "WX_HUR_NIGHT",
+                    "file": "images/hur_night.png",
+                    "memoryFormat": "Smallest",
+                    "targetPlatforms": [
+                        "emery"
+                    ]
+                }
+            ]
         },
         "capabilities": [
             "configurable"

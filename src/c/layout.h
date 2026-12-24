@@ -1,0 +1,44 @@
+#pragma once
+
+/* Geometry for emery (200x228). All values are pixels. */
+
+/* Both boxes, borders included. */
+#define BOX_X 11
+#define BOX_W 177
+#define BOX_RADIUS 6
+
+/* Weather box: a 175x45 banner inside a 1 px border. */
+#define WX_BOX_Y 12
+#define WX_BOX_H 47
+
+#define WX_TEXT_Y 64
+#define WX_TEXT_H 22
+
+#define TIME_BOX_Y 93
+#define TIME_BOX_H 76
+
+/* The rest are relative to the time box. */
+#define DATE_X 5
+#define DATE_Y 0
+#define DATE_W 98
+#define DATE_H 22
+
+#define DAY_RADIUS 3
+#define DAY_GAP 3
+#define DAY_RIGHT 5 /* from the last circle to the box edge */
+#define DAY_CENTER_Y 12
+
+#define TIME_Y 10
+#define TIME_H 66
+#define DIGITS_W 60 /* two digits */
+
+/* The colon is two dots, drawn smaller and closer than the font's own. */
+#define COLON_W 13
+#define COLON_RADIUS 3
+#define COLON_TOP_Y 38
+#define COLON_BOTTOM_Y 56
+
+#define AMPM_GAP 2
+#define AMPM_Y 56
+#define AMPM_W 9
+#define AMPM_H 18

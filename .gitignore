@@ -1,3 +1,5 @@
 build/
 BerkeleyMono*.ttf
+IosevkaTerm*.ttf
 node_modules/
+.lock-waf*
