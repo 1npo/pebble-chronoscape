@@ -3,7 +3,8 @@
 
 static Layer *s_layer;
 static GFont s_time_font;
-static char s_time_text[8];
+static char s_hour_text[4];
+static char s_minute_text[4];
 static char s_date_text[16];
 static int s_wday;
 static bool s_is_pm;
@@ -30,17 +31,27 @@ static void draw_days(GContext *ctx, int box_width)
 static void draw_time(GContext *ctx, int box_width)
 {
 	const bool show_ampm = !clock_is_24h_style();
-	const int width = TIME_W + (show_ampm ? AMPM_GAP + AMPM_W : 0);
+	const int time_width = 2 * DIGITS_W + COLON_W;
+	const int width = time_width + (show_ampm ? AMPM_GAP + AMPM_W : 0);
 	const int x = (box_width - width) / 2;
+	const int colon_x = x + DIGITS_W + COLON_W / 2;
 
-	graphics_draw_text(ctx, s_time_text, s_time_font,
-			   GRect(x, TIME_Y, TIME_W, TIME_H),
+	graphics_draw_text(ctx, s_hour_text, s_time_font,
+			   GRect(x, TIME_Y, DIGITS_W, TIME_H),
+			   GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+	graphics_fill_circle(ctx, GPoint(colon_x, COLON_TOP_Y), COLON_RADIUS);
+	graphics_fill_circle(ctx, GPoint(colon_x, COLON_BOTTOM_Y),
+			     COLON_RADIUS);
+	graphics_draw_text(ctx, s_minute_text, s_time_font,
+			   GRect(x + DIGITS_W + COLON_W, TIME_Y, DIGITS_W,
+				 TIME_H),
 			   GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
 	if (show_ampm) {
 		graphics_draw_text(
 			ctx, s_is_pm ? "P" : "A",
 			fonts_get_system_font(FONT_KEY_GOTHIC_14_BOLD),
-			GRect(x + TIME_W + AMPM_GAP, AMPM_Y, AMPM_W, AMPM_H),
+			GRect(x + time_width + AMPM_GAP, AMPM_Y, AMPM_W,
+			      AMPM_H),
 			GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
 	}
 }
@@ -53,7 +64,7 @@ static void update_proc(Layer *layer, GContext *ctx)
 	graphics_context_set_fill_color(ctx, GColorBlack);
 	graphics_context_set_text_color(ctx, GColorBlack);
 
-	graphics_draw_rect(ctx, bounds);
+	graphics_draw_round_rect(ctx, bounds, BOX_RADIUS);
 	graphics_draw_text(ctx, s_date_text,
 			   fonts_get_system_font(FONT_KEY_GOTHIC_18_BOLD),
 			   GRect(DATE_X, DATE_Y, DATE_W, DATE_H),
@@ -79,9 +90,15 @@ void time_box_unload(void)
 
 void time_box_update(const struct tm *now)
 {
-	strftime(s_time_text, sizeof(s_time_text),
-		 clock_is_24h_style() ? "%H:%M" : "%I:%M", now);
+	strftime(s_hour_text, sizeof(s_hour_text),
+		 clock_is_24h_style() ? "%H" : "%I", now);
+	strftime(s_minute_text, sizeof(s_minute_text), "%M", now);
 	strftime(s_date_text, sizeof(s_date_text), "%a %b %d", now);
+	for (char *c = s_date_text; *c; c++) {
+		if (*c >= 'a' && *c <= 'z') {
+			*c -= 'a' - 'A';
+		}
+	}
 	s_wday = now->tm_wday;
 	s_is_pm = now->tm_hour >= 12;
 	layer_mark_dirty(s_layer);

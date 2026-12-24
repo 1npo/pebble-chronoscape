@@ -190,6 +190,16 @@ Built 2026-12-23 on `feat/new-layout`. Not yet reviewed on the watch.
 - Checked in the emulator: 12:58 PM on a Monday, 8:08 AM on a Sunday, and
   10:58 PM and 20:47 (24-hour) on `Wed Nov 30`. No city was set, so the only
   weather string seen was `Set city`.
+- Changes after the first watch review, 2026-12-23: the boxes have rounded corners
+  (`BOX_RADIUS` 6); the date is all capitals; the hours and minutes are drawn
+  separately, with a small two-dot colon in a 13 px gap. The banner is drawn in
+  the weather box's update proc, which clears the corners, so there is no
+  `BitmapLayer`. A/P moved left with the narrower time.
+- NWS reports calm wind as direction 0 and speed 0, which showed as `N0` and read
+  as "NO". A speed of 0 now shows `calm`. Phase 2 step 7 replaces that with the
+  small circle.
+- To test weather text without a city, use `pebble send-app-message --int` with
+  the key numbers in `build/js/message_keys.json`.
 - When changing the emulator's time, change the minute too. Going from 08:08 to
   20:08 once left the old time on screen.
 - Nothing was cut.
