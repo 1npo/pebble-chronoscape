@@ -16,7 +16,7 @@ function send(dict, attempt) {
 }
 
 function sendStatus(code) {
-	send({ WxStatus: code });
+	send({ WxStatus: code, WeekStart: settings.load().weekStart });
 }
 
 function refresh() {
@@ -29,7 +29,10 @@ function refresh() {
 	inFlight = true;
 	function done(code, dict) {
 		inFlight = false;
-		if (dict) send(dict); else sendStatus(code);
+		if (!dict) return sendStatus(code);
+		// Read again: the setting may have changed while the request ran.
+		dict.WeekStart = settings.load().weekStart;
+		send(dict);
 	}
 	function fail(err) {
 		done(err.kind === 'network' ? encode.STATUS.NETWORK : encode.STATUS.NO_OBS);
@@ -66,5 +69,7 @@ Pebble.addEventListener('webviewclosed', function (e) {
 		geocode.clearCache();
 		nws.clearCache();
 	}
+	// On its own, because refresh() does nothing while a request is in flight.
+	send({ WeekStart: after.weekStart });
 	refresh();
 });

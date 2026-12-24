@@ -1,40 +1,80 @@
 # pebble-chronoscape
 
-A Pebble watchapp/watchface written in C using the Pebble SDK.
+A watchface for the Pebble Time 2 that shows the time, a picture of the sky, current conditions from the US National Weather Service, and your battery, heart rate and steps.
 
 ## Screenshots
 
+The banner follows the weather and the time of day, and the battery changes color as it drains:
 
+| Partly cloudy, morning | Rain, night | Snow, dawn | Thunderstorm, dusk (24-hour) |
+|---|---|---|---|
+| ![Partly cloudy morning](docs/screenshots/partly-cloudy-day.png) | ![Rainy night, yellow battery](docs/screenshots/rain-night.png) | ![Snowy dawn, red battery](docs/screenshots/snow-dawn.png) | ![Thunderstorm at dusk in 24-hour time](docs/screenshots/storm-dusk.png) |
 
-## Building & running
+Until you set a city, the banner box is empty:
+
+| First run |
+|---|
+| ![First run, asking for a city](docs/screenshots/first-run.png) |
+
+The screenshots come from the emulator with sample values.
+
+## The face
+
+| From the top | Shows |
+|---|---|
+| Banner | The sky now: 20 conditions, each at dawn, day, dusk and night |
+| Weather | 🌡 temperature, 💧 dew point, wind arrow and speed (`G` for gusts), ☂ chance of precipitation |
+| Time box | Date, seven circles for the week with today filled, and the time |
+| Status | Battery, heart rate and today's steps |
+
+The wind arrow points to where the wind comes **from**. City, units and the first day of the week are [settings](docs/user-guide.md#settings).
+
+## Battery design
+
+- The screen is driven by the minute tick and by battery and health events. There are no animations or app timers.
+- Weather is fetched at launch, when settings are saved, and every half hour.
+- The watchface never raises the heart rate sampling rate; it reads what the watch already measures.
+- The last weather and heart rate are saved on the watch, so a restart doesn't show a blank face.
+
+## Build and install
+
+You need the [Pebble SDK](https://developer.repebble.com) and the font file `IosevkaTermNerdFont-Bold.ttf`, which is not in this repository. Take it from `IosevkaTerm.zip` on the [Nerd Fonts downloads page](https://www.nerdfonts.com/font-downloads).
 
 ```sh
-pebble build                          # build for all targetPlatforms
-pebble install --emulator emery       # install on the emery emulator
-pebble install --phone <ip>           # install to a paired phone
+mkdir -p resources/fonts
+cp <path to>/IosevkaTermNerdFont-Bold.ttf resources/fonts/
+env -u CFLAGS pebble build     # drops host CFLAGS, which the ARM compiler rejects
+pebble install --cloudpebble   # sends it to your watch through your phone
 ```
 
-## Target platforms
+Then set your city and state in the watchface's settings in the Pebble phone app. Weather works for US locations only.
 
-`targetPlatforms` in `package.json` controls which watches you build for. The
-modern Pebble hardware is **emery** (Pebble Time 2), **gabbro** (Pebble Round
-2), and **flint** (Pebble 2 Duo); the original Pebble platforms (aplite,
-basalt, chalk, diorite) are included by default for backwards compatibility.
+## Status
 
-## Project layout
-
-```
-src/c/           C source for the watchapp
-src/pkjs/        PebbleKit JS (phone-side) source, if any
-worker_src/c/    Background worker source, if any
-resources/       Images, fonts, and other bundled resources
-package.json     Project metadata (UUID, platforms, resources, message keys)
-wscript          Build rules — usually no need to edit
-```
-
-By default this project is configured as a watchapp. To make it a watchface,
-set `pebble.watchapp.watchface` to `true` in `package.json`.
+Active. A personal project with one maintainer, for the Pebble Time 2 (`emery`) only.
 
 ## Documentation
 
-Full SDK docs, tutorials, and API reference: <https://developer.repebble.com>
+For wearers, in the [user guide](docs/user-guide.md):
+
+- [Install the watchface](docs/user-guide.md#install-the-watchface)
+- [Read the face](docs/user-guide.md#read-the-face)
+- [Settings](docs/user-guide.md#settings)
+- [Troubleshooting](docs/user-guide.md#troubleshooting)
+
+For developers, in the [developer guide](docs/developer-guide.md):
+
+- [Getting started](docs/developer-guide.md#getting-started)
+- [Architecture](docs/developer-guide.md#architecture)
+- [How to make changes](docs/developer-guide.md#how-to-make-changes)
+
+## Acknowledgements
+
+- The time is set in [Iosevka](https://github.com/be5invis/Iosevka) by Renzhi Li (aka Belleve Invis), in the [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) IosevkaTerm build, used under the SIL Open Font License, Version 1.1.
+- Weather comes from the [National Weather Service](https://www.weather.gov/documentation/services-web-api), and city lookup from the US Census Bureau's TIGERweb.
+- Settings use [Clay](https://github.com/pebble/clay).
+- This project was built with assistance from Claude.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

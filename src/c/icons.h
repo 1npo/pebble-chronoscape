@@ -8,6 +8,8 @@ typedef enum {
 	ICON_DROPLET,
 	ICON_UMBRELLA,
 	ICON_CALM,
+	ICON_HEART,
+	ICON_FOOT,
 	/* Eight arrows, clockwise from north, pointing at where the wind is from. */
 	ICON_ARROW_N,
 	ICON_ARROW_NE,

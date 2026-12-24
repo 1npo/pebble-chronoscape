@@ -38,6 +38,7 @@
             "City",
             "State",
             "Units",
+            "WeekStart",
             "ForecastHours"
         ],
         "resources": {
@@ -771,7 +772,8 @@
             ]
         },
         "capabilities": [
-            "configurable"
+            "configurable",
+            "health"
         ]
     }
 }
