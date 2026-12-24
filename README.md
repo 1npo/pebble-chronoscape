@@ -8,13 +8,13 @@ The banner follows the weather and the time of day, and the battery changes colo
 
 | Partly cloudy, morning | Rain, night | Snow, dawn | Thunderstorm, dusk (24-hour) |
 |---|---|---|---|
-| ![Partly cloudy morning](docs/screenshots/partly-cloudy-day.png) | ![Rainy night, yellow battery](docs/screenshots/rain-night.png) | ![Snowy dawn, red battery](docs/screenshots/snow-dawn.png) | ![Thunderstorm at dusk in 24-hour time](docs/screenshots/storm-dusk.png) |
+| ![Partly cloudy morning](docs/screenshots/emery_partly-cloudy-day.png) | ![Rainy night, yellow battery](docs/screenshots/emery_rain-night.png) | ![Snowy dawn, red battery](docs/screenshots/emery_snow-dawn.png) | ![Thunderstorm at dusk in 24-hour time](docs/screenshots/emery_storm-dusk.png) |
 
 Until you set a city, the banner box is empty:
 
 | First run |
 |---|
-| ![First run, asking for a city](docs/screenshots/first-run.png) |
+| ![First run, asking for a city](docs/screenshots/emery_first-run.png) |
 
 The screenshots come from the emulator with sample values.
 
