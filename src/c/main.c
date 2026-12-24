@@ -48,7 +48,7 @@ static void init(void)
 
 	/* Callbacks must be registered before app_message_open(). */
 	app_message_register_inbox_received(inbox_received_callback);
-	app_message_open(128, 32);
+	app_message_open(256, 32);
 }
 
 static void deinit(void)

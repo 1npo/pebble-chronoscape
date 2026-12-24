@@ -38,10 +38,11 @@ function refresh() {
 	geocode.geocode(s.city, s.state, function (err, loc) {
 		if (err) return fail(err);
 		if (!loc) return done(encode.STATUS.NOT_FOUND);
-		nws.getLatestObservation(loc, function (err2, obs) {
+		nws.getConditions(loc, function (err2, wx) {
 			if (err2) return fail(err2);
-			if (!obs) return done(encode.STATUS.NO_OBS);
-			done(encode.STATUS.OK, encode.encodeCurrent(obs, s.units));
+			if (!wx) return done(encode.STATUS.NO_OBS);
+			done(encode.STATUS.OK,
+				encode.encodeCurrent(wx.obs, s.units, wx.period, wx.sun));
 		});
 	});
 }
