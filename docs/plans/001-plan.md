@@ -174,7 +174,7 @@ the zip's `README.md`.
 
 ### Results
 
-Built 2026-12-23 on `feat/new-layout`. Not yet reviewed on the watch.
+Built 2026-12-23 on `feat/new-layout`, and merged when phase 2 started.
 
 - After the first build the user asked for two changes: the IosevkaTerm font (see
   Decisions), and a User-Agent in `http.js` that names only the repo, with no
@@ -264,7 +264,7 @@ against the weather outside.
 
 ### Results
 
-Built 2026-12-23 on `feat/live-weather`. Not yet reviewed on the watch.
+Built 2026-12-23 on `feat/live-weather`, and merged when phase 3 started.
 
 - Phone: `nws.getConditions()` replaces `getLatestObservation()` and returns the
   observation, the current hourly period (or null) and sunrise and sunset.
@@ -335,7 +335,7 @@ the same session, because no later phase will do it. There is no next start line
 
 ### Results
 
-Built 2026-12-23 on `feat/status-string`. Not yet reviewed on the watch.
+Built 2026-12-23 on `feat/status-string`, and approved on the watch the same day.
 
 - `status.c` holds the status string; the heart and foot are in `icons.c`. New
   persist keys: 3 (heart rate) and 4 (week start).
@@ -359,3 +359,5 @@ Built 2026-12-23 on `feat/status-string`. Not yet reviewed on the watch.
 - At the user's request, the battery fill is colored instead of black (step 3):
   green above 40%, yellow from 21% to 40%, red at 20% or below, as on the old face.
 - Nothing was cut.
+- Before merging, the README was expanded on the model of `pebble-eco-stopwatch`,
+  with screenshots in `docs/screenshots/`.

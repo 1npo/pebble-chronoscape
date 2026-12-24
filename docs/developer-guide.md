@@ -38,6 +38,7 @@ Use `env -u CFLAGS` if your shell exports host compiler flags: the ARM compiler 
 src/c/          watch code
 src/pkjs/       phone code: index.js, and one module per job in lib/
 resources/      banner images; fonts/ holds the font you supply (gitignored)
+                (create it in a fresh clone)
 test/           Node tests for the phone code
 docs/           these guides, and plans/ (history, not guidance)
 package.json    app metadata, message keys and resource list
@@ -128,6 +129,10 @@ Run all tests with the loop in [Getting started](#getting-started), or one with 
 | A message to the watch | `pebble send-app-message --app-uuid <uuid> --int <key>=<value>` |
 
 Message key numbers are in `build/js/message_keys.json` after a build.
+
+### Update the screenshots
+
+The images in `docs/screenshots/` are emulator captures with sample values. Set battery, heart rate, steps and time as above, send weather with `pebble send-app-message`, then run `pebble screenshot --emulator emery --vnc --no-open docs/screenshots/<name>.png`.
 
 ## Code conventions
 
