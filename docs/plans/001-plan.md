@@ -29,7 +29,7 @@ must be entered again in its settings.
 |---|---|
 | Platforms | `emery` only (Pebble Time 2, 200x228). The banners are built for emery only, and a 177 px box doesn't fit the 144 px watches. |
 | Battery bar | Not ported. The battery returns in phase 3's status string. |
-| Time font | Berkeley Mono Bold at **52**, down from 56. At 56 the time is 168 px wide, which leaves no room for A/P in the 175 px interior. At 52 it is 156 px. |
+| Time font | IosevkaTerm Nerd Font Bold at **60**, from `~/dl/IosevkaTerm.zip`. The user chose it on 2026-12-23, after the phase 1 build, to replace Berkeley Mono at 52. The time is 150 px wide, which leaves room for A/P. |
 | Small text | `FONT_KEY_GOTHIC_18_BOLD`, today's weather string font, for the date, weather and status strings. A/P uses `FONT_KEY_GOTHIC_14_BOLD`. |
 | 24-hour mode | No A/P. The time format still follows the watch setting. |
 | Weather string | Temp, dew point, wind, precipitation. Humidity is dropped. Gusts stay (`12g25`) when they fit. |
@@ -176,13 +176,14 @@ the zip's `README.md`.
 
 Built 2026-12-23 on `feat/new-layout`. Not yet reviewed on the watch.
 
-- **Open:** `src/pkjs/lib/http.js` line 2 still says `pebble-oni`. A privacy
-  plugin blocked the edit because of the contact address on that line. The user
-  decides what the line should say. Until then `git grep pebble-oni` also matches
-  that file.
+- After the first build the user asked for two changes: the IosevkaTerm font (see
+  Decisions), and a User-Agent in `http.js` that names only the repo, with no
+  email address. Step 4 and its `FONT_TIME_52` are superseded: the resource is
+  `FONT_TIME_60`, from `resources/fonts/IosevkaTermNerdFont-Bold.ttf`. The font
+  file is 14 MB and gitignored, so whoever builds the project must supply it.
 - Final layout: as planned, except the weather string is at y=64 (was 65). Inside
-  the time box: date text at (5, 0), circles centered on y=12, time at y=16, A/P
-  at y=54, which puts it level with the bottom of the digits.
+  the time box: date text at (5, 0), circles centered on y=12, time at y=10, A/P
+  at y=56, which puts it level with the bottom of the digits.
 - `wx_banners.h` was reformatted with `clang-format` so the check passes.
 - The banner function is `show_banner()` in `weather.c`, private to that file. The
   first day of the week is `s_week_start` in `time_box.c`.
@@ -285,7 +286,7 @@ Read first: Shared context, `src/c/{icons,time_box,main}.c`, `src/pkjs/index.js`
    it can't be relied on to deliver the setting. Handle it in C before the
    `WxStatus` check, because that check returns early. Persist it on the watch.
 9. Docs: rewrite `README.md` for the watchface (emery only, an emulator
-   screenshot, a link to each guide, and that Berkeley Mono must be supplied by
+   screenshot, a link to each guide, and that the IosevkaTerm font must be supplied by
    whoever builds it). Create `docs/user-guide.md` and `docs/developer-guide.md`.
 
 **Accept when**

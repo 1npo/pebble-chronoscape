@@ -65,7 +65,7 @@ static void update_proc(Layer *layer, GContext *ctx)
 void time_box_load(Layer *parent)
 {
 	s_time_font = fonts_load_custom_font(
-		resource_get_handle(RESOURCE_ID_FONT_TIME_52));
+		resource_get_handle(RESOURCE_ID_FONT_TIME_60));
 	s_layer = layer_create(GRect(BOX_X, TIME_BOX_Y, BOX_W, TIME_BOX_H));
 	layer_set_update_proc(s_layer, update_proc);
 	layer_add_child(parent, s_layer);

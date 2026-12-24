@@ -27,11 +27,11 @@
 #define DAY_RIGHT 5 /* from the last circle to the box edge */
 #define DAY_CENTER_Y 12
 
-#define TIME_Y 16
-#define TIME_W 156
-#define TIME_H 60
+#define TIME_Y 10
+#define TIME_W 150
+#define TIME_H 66
 
 #define AMPM_GAP 2
-#define AMPM_Y 54
+#define AMPM_Y 56
 #define AMPM_W 9
 #define AMPM_H 18

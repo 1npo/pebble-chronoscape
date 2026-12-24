@@ -42,8 +42,8 @@
             "media": [
                 {
                     "type": "font",
-                    "name": "FONT_TIME_52",
-                    "file": "fonts/BerkeleyMono-Bold.ttf",
+                    "name": "FONT_TIME_60",
+                    "file": "fonts/IosevkaTermNerdFont-Bold.ttf",
                     "characterRegex": "[0-9:]"
                 },
                 {
