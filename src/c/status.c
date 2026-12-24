@@ -31,6 +31,14 @@ static int draw_value(GContext *ctx, const char *text, int x)
 	return x + width;
 }
 
+static GColor battery_color(int percent)
+{
+	if (percent <= 20) {
+		return GColorRed;
+	}
+	return percent <= 40 ? GColorYellow : GColorGreen;
+}
+
 /* An outline with a nub on the right, filled in proportion to the charge. */
 static void draw_battery(GContext *ctx, int width)
 {
@@ -43,6 +51,7 @@ static void draw_battery(GContext *ctx, int width)
 				 BATTERY_Y + (ICON_H - BATTERY_NUB_H) / 2,
 				 BATTERY_NUB_W, BATTERY_NUB_H),
 			   0, GCornerNone);
+	graphics_context_set_fill_color(ctx, battery_color(s_battery));
 	graphics_fill_rect(ctx,
 			   GRect(2, BATTERY_Y + 2,
 				 (inner * s_battery + 50) / 100, ICON_H - 4),

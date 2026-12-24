@@ -356,4 +356,6 @@ Built 2026-12-23 on `feat/status-string`. Not yet reviewed on the watch.
   to center them, with 23 px above and below: weather box y=23, weather string
   y=75, time box y=104, status string y=186. These replace the y values above and
   in the earlier phases.
+- At the user's request, the battery fill is colored instead of black (step 3):
+  green above 40%, yellow from 21% to 40%, red at 20% or below, as on the old face.
 - Nothing was cut.

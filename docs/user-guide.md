@@ -54,7 +54,7 @@ A picture of the sky: clear, cloud, rain, snow, fog, smoke and so on. It has sep
 
 ### Status line
 
-From left to right: a battery that fills with the charge, the charge in percent, your heart rate, and today's steps.
+From left to right: a battery that fills with the charge (green above 40%, yellow from 21% to 40%, red at 20% or below), the charge in percent, your heart rate, and today's steps.
 
 The heart rate is the watch's last smoothed reading, so it can trail a sudden change. It shows `--` until the watch has taken a reading. Steps show `--` when the watch does not share step data, for example when health tracking is off.
 
